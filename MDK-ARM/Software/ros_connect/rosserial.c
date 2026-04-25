@@ -30,8 +30,8 @@ extern float all_point_theta[MAX_POINT_NUMS][6];
 extern uint16_t path_six_speed[6][MAX_POINT_NUMS]; //单位：转/分
 //速度限幅值
 extern uint16_t six_joint_max_speed[6];
-//各轴运动运动间隔时间存储
-extern uint16_t all_point_time[6][MAX_POINT_NUMS]; //单位: 毫秒
+//各点运动运动间隔时间存储
+extern uint16_t all_point_time[MAX_POINT_NUMS]; //单位: 毫秒
 
 
 /*
@@ -206,7 +206,7 @@ uint8_t Command_GetCommand()
 
 
 
-/* === ROS命令处理函数 === */
+/* === ROS命令处理函数（得到一个完整数据进行解析） === */
 void process_ros_command(char* command) 
 {
 //    char response[100];    //接收信息并打印发给ROS端查看
@@ -252,6 +252,7 @@ void process_ros_command(char* command)
 		
 		//当前时间 - 上一个点位的时间
 		time_diff = recive_ros_time[0] - recive_ros_time[1];
+		if(time_diff<0.001) time_diff = 0.001;
 		
 		float joint_speed_temp = 0;    //临时存储关节速度值
 		
@@ -291,6 +292,10 @@ void process_ros_command(char* command)
 				if(path_six_speed[i][receive_ros_cnt-2]>six_joint_max_speed[i])
 					path_six_speed[i][receive_ros_cnt-2] = six_joint_max_speed[i];				
 			}
+
+			//接收时间间隔值对于每个轴来说，相同的时间间隔都一致，因此每个点只接收一次。单位:ms
+			all_point_time[receive_ros_cnt-2] = (uint16_t)(time_diff*1000);  //先乘以1000在强转，不然小于1s全为0	
+			
 		}
 		
 		//记录上次时间

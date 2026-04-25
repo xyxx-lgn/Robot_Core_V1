@@ -55,4 +55,4 @@ robot_core_v1\dynamics.o: ../Core/Inc/usart.h
 robot_core_v1\dynamics.o: ./Software/Start/Start.h
 robot_core_v1\dynamics.o: ./Hardware/My_Can/My_Can.h
 robot_core_v1\dynamics.o: ./Software/trackplanning/lineplanning.h
-robot_core_v1\dynamics.o: .\Software\ros_connect\rosserial.h
+robot_core_v1\dynamics.o: ./Software/ros_connect/rosserial.h

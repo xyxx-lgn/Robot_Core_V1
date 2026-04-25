@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32H750xx,ARM_MATH_CM7</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;./Software;./Hardware;./Software/Start;./Hardware/Filter;./Hardware/My_Can;../Middlewares/ST/ARM/DSP/Inc;../Middlewares/ST/ARM/DSP/Lib;./Software/kinematics;./Software/usermain;./Software/trackplanning;.\Software\dynamics;.\Software\ros_connect</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc;../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32H7xx/Include;../Drivers/CMSIS/Include;./Software;./Hardware;./Software/Start;./Hardware/Filter;./Hardware/My_Can;../Middlewares/ST/ARM/DSP/Inc;../Middlewares/ST/ARM/DSP/Lib;./Software/kinematics;./Software/usermain;./Software/trackplanning;./Software/dynamics;./Software/ros_connect</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>

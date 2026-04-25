@@ -3,7 +3,7 @@
 <title>Static Call Graph - [Robot_Core_V1\Robot_Core_V1.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image Robot_Core_V1\Robot_Core_V1.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Fri Apr 10 20:44:12 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Thu Apr 16 21:15:03 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1760 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -840,6 +840,7 @@ Global Symbols
 
 <P><STRONG><a name="[171]"></a>__aeabi_cdcmple</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, cdcmple.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usermain
+<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_ros_command
 <LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;six_joint_to_targetAngle
 <LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_theta456
 </UL>
@@ -1051,7 +1052,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CAN_Send_Motor
 </UL>
 
-<P><STRONG><a name="[cd]"></a>CAN_Send_Motor</STRONG> (Thumb, 356 bytes, Stack size 40 bytes, my_can.o(i.CAN_Send_Motor))
+<P><STRONG><a name="[cd]"></a>CAN_Send_Motor</STRONG> (Thumb, 326 bytes, Stack size 40 bytes, my_can.o(i.CAN_Send_Motor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = CAN_Send_Motor &rArr; CANFD_Send &rArr; HAL_FDCAN_AddMessageToTxFifoQ &rArr; FDCAN_CopyMessageToRAM
 </UL>
 <BR>[Calls]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CANFD_Send
@@ -2312,13 +2313,14 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;usermain
 </UL>
 
-<P><STRONG><a name="[17c]"></a>process_ros_command</STRONG> (Thumb, 680 bytes, Stack size 104 bytes, rosserial.o(i.process_ros_command))
+<P><STRONG><a name="[17c]"></a>process_ros_command</STRONG> (Thumb, 744 bytes, Stack size 104 bytes, rosserial.o(i.process_ros_command))
 <BR><BR>[Stack]<UL><LI>Max Depth = 368<LI>Call Chain = process_ros_command &rArr; __0sscanf &rArr; __vfscanf_char &rArr; __vfscanf &rArr; _scanf_real
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_i2d
 <LI><a href="#[162]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_cdrcmple
 <LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_f2d
 <LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_dadd
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_cdcmple
 <LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strncmp
 <LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strcmp
 <LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
@@ -2337,7 +2339,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__hardfp_pow
 </UL>
 
-<P><STRONG><a name="[179]"></a>usermain</STRONG> (Thumb, 5046 bytes, Stack size 144 bytes, usermain.o(i.usermain))
+<P><STRONG><a name="[179]"></a>usermain</STRONG> (Thumb, 5070 bytes, Stack size 144 bytes, usermain.o(i.usermain))
 <BR><BR>[Stack]<UL><LI>Max Depth = 1760<LI>Call Chain = usermain &rArr; line_planning &rArr; inv_calculate_theta123456 &rArr; calculate_theta456 &rArr; __hardfp_sin &rArr; __ieee754_rem_pio2 &rArr; __aeabi_dsub &rArr; __aeabi_dadd &rArr; _double_epilogue &rArr; _double_round
 </UL>
 <BR>[Calls]<UL><LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_ros_command

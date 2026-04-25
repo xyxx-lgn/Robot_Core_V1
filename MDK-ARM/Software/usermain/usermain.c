@@ -16,6 +16,8 @@ extern int path_point_nums;
 extern float all_point_theta[MAX_POINT_NUMS][6];
 //各轴输出轴的速度存储
 extern uint16_t path_six_speed[6][MAX_POINT_NUMS]; //单位：转/分
+//各点运动运动间隔时间存储
+extern uint16_t all_point_time[MAX_POINT_NUMS]; //单位: 毫秒
 extern uint16_t one_time;
 
 uint32_t time_sum = 0;
@@ -624,7 +626,7 @@ void usermain()
 					can_cmd_type =0xff;
 				}
 				start_flag = 0;
-				printf("轨迹规划用时:%d\r\n",time_sum/4);
+				printf("轨迹规划用时:%d\r\n",time_sum/8);
 				time_sum = 0;
 				break;
 			case 14: //设定六轴的初始值(即设置轴的初始角度)
@@ -755,7 +757,7 @@ void usermain()
 				}while(can_cmd_type!=9);
 				start_flag = 0;
 				can_cmd_type =0xff;
-				printf("轨迹规划用时:%d\r\n",time_sum/4);
+				printf("轨迹规划用时:%d\r\n",time_sum/8);
 				time_sum = 0;
 				break;
 			case 16:   //使能重力补偿
@@ -837,14 +839,14 @@ void usermain()
 						
 						//发送确保单片机接收
 						CANFD_TxData[7] = j+1;
-						CAN_Send_Motor(i+1,10,0,six_direction[i],j+1);
+						CAN_Send_Motor(i+1,10,0,six_direction[i],all_point_time[j]);
 						do
 						{
 							erro_counts++;
 							if(erro_counts>2000)
 							{
 								CANFD_TxData[7] = j+1;
-								CAN_Send_Motor(i+1,10,0,six_direction[i],0);
+								CAN_Send_Motor(i+1,10,0,six_direction[i],all_point_time[j]);
 								erro_counts = 0;
 							}
 							
@@ -880,7 +882,7 @@ void usermain()
 				/*5、发送运动指令8*/
 				for(uint8_t i=0;i<6;i++)
 				{
-					CAN_Send_Motor(i+1,8,0,0,200);
+					CAN_Send_Motor(i+1,8,0,0,200);    //取消发送固定时间，此处时间无意义，只是留着不修改
 					do
 					{
 						erro_counts++;
@@ -916,7 +918,7 @@ void usermain()
 					can_cmd_type =0xff;
 				}
 				start_flag = 0;
-				printf("轨迹规划用时:%d\r\n",time_sum/4);
+				printf("轨迹规划用时:%d\r\n",time_sum/8);
 				time_sum = 0;
 				receive_ros_cnt = 0;
 				

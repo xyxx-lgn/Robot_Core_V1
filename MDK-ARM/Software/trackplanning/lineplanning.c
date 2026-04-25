@@ -20,7 +20,7 @@ float all_point_theta[MAX_POINT_NUMS][6];
 //各轴输出轴的速度存储
 uint16_t path_six_speed[6][MAX_POINT_NUMS]; //单位：转/分
 //各轴运动运动间隔时间存储
-uint16_t all_point_time[6][MAX_POINT_NUMS]; //单位: 毫秒
+uint16_t all_point_time[MAX_POINT_NUMS]; //单位: 毫秒
 //单个时间间隔
 uint16_t one_time = 0;
 

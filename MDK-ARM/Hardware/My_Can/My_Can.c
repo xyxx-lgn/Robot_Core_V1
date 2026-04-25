@@ -123,14 +123,14 @@ void CAN_Send_Motor(uint8_t Motor_ID,uint8_t command_type,float Control_Target,u
 	{	//下面的计算里面8.0f为电机减速比
 		target_value = (uint32_t)((Control_Target * 8.0f * 16384.0f) / 360.0f);
 		speed = Motor_Speed * 8;
-		if(speed > 600) speed = 600;
+//		if(speed > 600) speed = 600;
 		CANFD_Send(0x11,command_type,target_value,direction,speed);
 	}
 	else if(Motor_ID == 2 || Motor_ID == 3)//GIM4310-36
 	{	//下面的计算里面36.0f为电机减速比
 		target_value = (uint32_t)((Control_Target * 36.0f * 16384.0f) / 360.0f);
 		speed = Motor_Speed * 36;
-		if(speed > 1000) speed = 1000;
+//		if(speed > 1000) speed = 1000;
 		if(Motor_ID == 2)
 			CANFD_Send(0x12,command_type,target_value,direction,speed);
 		else
@@ -140,7 +140,7 @@ void CAN_Send_Motor(uint8_t Motor_ID,uint8_t command_type,float Control_Target,u
 	{	//下面的计算里面10.0f为电机减速比
 		target_value = (uint32_t)((Control_Target * 10.0f * 16384.0f) / 360.0f);
 		speed = Motor_Speed * 10;
-		if(speed > 10000) speed = 10000;
+//		if(speed > 10000) speed = 10000;
 		if(Motor_ID == 4)
 			CANFD_Send(0x14,command_type,target_value,direction,speed);
 		else if(Motor_ID == 5)
@@ -271,11 +271,11 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 
 
 
-//Timer7的4KHz定时中断，用于CAN发送
+//Timer7的8KHz定时中断，用于CAN接收处理
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
 	static uint16_t i=0;
-  if (htim->Instance == TIM7)          // 250us 到
+  if (htim->Instance == TIM7)          // 125us 到
   { 
 	  i++;
 	  if(i>=4)   //1K发送频率

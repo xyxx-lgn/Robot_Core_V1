@@ -54,4 +54,4 @@ robot_core_v1\rosserial.o: ../Core/Inc/usart.h
 robot_core_v1\rosserial.o: ./Software/Start/Start.h
 robot_core_v1\rosserial.o: ./Hardware/My_Can/My_Can.h
 robot_core_v1\rosserial.o: ./Software/trackplanning/lineplanning.h
-robot_core_v1\rosserial.o: .\Software\ros_connect\rosserial.h
+robot_core_v1\rosserial.o: ./Software/ros_connect/rosserial.h

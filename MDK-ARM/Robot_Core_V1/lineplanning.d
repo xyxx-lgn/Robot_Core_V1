@@ -54,6 +54,6 @@ robot_core_v1\lineplanning.o: ../Core/Inc/usart.h
 robot_core_v1\lineplanning.o: ./Software/Start/Start.h
 robot_core_v1\lineplanning.o: ./Hardware/My_Can/My_Can.h
 robot_core_v1\lineplanning.o: ./Software/trackplanning/lineplanning.h
-robot_core_v1\lineplanning.o: .\Software\ros_connect\rosserial.h
+robot_core_v1\lineplanning.o: ./Software/ros_connect/rosserial.h
 robot_core_v1\lineplanning.o: ./Software/kinematics/Kinematics.h
 robot_core_v1\lineplanning.o: ./Software/usermain/usermain.h

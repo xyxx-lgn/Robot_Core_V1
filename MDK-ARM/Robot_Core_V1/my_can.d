@@ -54,5 +54,5 @@ robot_core_v1\my_can.o: ../Core/Inc/usart.h
 robot_core_v1\my_can.o: ./Software/Start/Start.h
 robot_core_v1\my_can.o: ./Hardware/My_Can/My_Can.h
 robot_core_v1\my_can.o: ./Software/trackplanning/lineplanning.h
-robot_core_v1\my_can.o: .\Software\ros_connect\rosserial.h
+robot_core_v1\my_can.o: ./Software/ros_connect/rosserial.h
 robot_core_v1\my_can.o: ../Core/Inc/fdcan.h

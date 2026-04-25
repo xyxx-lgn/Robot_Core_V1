@@ -69,9 +69,10 @@ extern uint8_t start_flag;
 
 
 
-//rosä¸²å£é€šä¿¡ç›¸å…³å˜é‡
-extern char ros_command[200];         // å­˜å‚¨ROSå‘½ä»¤
-extern volatile uint8_t ros_command_received;  // å‘½ä»¤æŽ¥æ”¶æ ‡å¿—
+//ros´®¿ÚÍ¨ÐÅÏà¹Ø±äÁ¿
+extern char ros_command[200];         // ´æ´¢ROSÃüÁî
+extern volatile uint8_t ros_command_received;  // ÃüÁî½ÓÊÕ±êÖ¾
+
 
 
 
@@ -269,14 +270,14 @@ void USART2_IRQHandler(void)
 ////		  ros_command_received = 1;
 //		
 //		
-//		//ä½¿ç”¨ä¸²å£çŽ¯å½¢ç¼“å†²åŒºæŽ¥æ”¶æ•°æ®
+//		//Ê¹ÓÃ´®¿Ú»·ÐÎ»º³åÇø½ÓÊÕÊý¾Ý
 //		  if(rx_len>0)
 //		  {
 //			Command_Write(rx_buffer, rx_len);
 //		  }
 
 //		
-//		  HAL_UART_Receive_DMA(&huart2,rx_buffer,100);     //å¼€å¯DMA
+//		  HAL_UART_Receive_DMA(&huart2,rx_buffer,100);     //¿ªÆôDMA
 //	}
 	
 	
@@ -304,7 +305,7 @@ void TIM7_IRQHandler(void)
 
 /* USER CODE BEGIN 1 */
 
-//ä¸²å£æŽ¥æ”¶ä¸­æ–­ï¼Œå˜é•¿æŽ¥æ”¶HAL_UARTEx_ReceiveToIdle_DMAï¼Œä¼šåœ¨æ”¶æ•°æ®ç›´åˆ°ç©ºé—²IDLEè¿›è¡Œä¼ è¾“æ•°æ®ï¼ŒåŒæ—¶è‡ªåŠ¨ä¼ è¾“æŽ¥æ”¶æ•°æ®å­—èŠ‚å¤§å°Size
+//´®¿Ú½ÓÊÕÖÐ¶Ï£¬±ä³¤½ÓÊÕHAL_UARTEx_ReceiveToIdle_DMA£¬»áÔÚÊÕÊý¾ÝÖ±µ½¿ÕÏÐIDLE½øÐÐ´«ÊäÊý¾Ý£¬Í¬Ê±×Ô¶¯´«Êä½ÓÊÕÊý¾Ý×Ö½Ú´óÐ¡Size
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
 	static uint16_t old_pos = 0;
@@ -312,12 +313,12 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     uint16_t len = 0;
     uint16_t buf_size = (uint16_t)sizeof(rx_buffer);
 	
-	//æŽ¥æ”¶æ•°æ®é•¿åº¦å¼‚å¸¸ï¼Œå¤§äºŽæŽ¥æ”¶ç¼“å†²åŒº
+	//½ÓÊÕÊý¾Ý³¤¶ÈÒì³££¬´óÓÚ½ÓÊÕ»º³åÇø
 	if(new_pos>buf_size) return;
-	//æœªæŽ¥å—åˆ°æ•°æ®
+	//Î´½ÓÊÜµ½Êý¾Ý
 	if (new_pos == old_pos) return;
 	
-    if (huart->Instance == USART2)  //åœ¨DMAçš„circleæ¨¡å¼ä¸‹ï¼Œä»–ä¼šä¸€è‡´å¾€åŽç±»ä¼¼çŽ¯å½¢ç¼“å†²åŒºå†™å…¥rx_bufferä¸­ï¼Œå› æ­¤å¾—å‘ä¸‹é¢è¿™æ ·å¤„ç†
+    if (huart->Instance == USART2)  //ÔÚDMAµÄcircleÄ£Ê½ÏÂ£¬Ëû»áÒ»ÖÂÍùºóÀàËÆ»·ÐÎ»º³åÇøÐ´Èërx_bufferÖÐ£¬Òò´ËµÃÏòÏÂÃæÕâÑù´¦Àí
     {
 		if (new_pos > old_pos)
 		{

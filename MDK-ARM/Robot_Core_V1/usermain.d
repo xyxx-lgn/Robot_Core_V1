@@ -54,6 +54,6 @@ robot_core_v1\usermain.o: ../Core/Inc/usart.h
 robot_core_v1\usermain.o: ./Software/Start/Start.h
 robot_core_v1\usermain.o: ./Hardware/My_Can/My_Can.h
 robot_core_v1\usermain.o: ./Software/trackplanning/lineplanning.h
-robot_core_v1\usermain.o: .\Software\ros_connect\rosserial.h
+robot_core_v1\usermain.o: ./Software/ros_connect/rosserial.h
 robot_core_v1\usermain.o: ./Software/kinematics/Kinematics.h
-robot_core_v1\usermain.o: .\Software\dynamics\dynamics.h
+robot_core_v1\usermain.o: ./Software/dynamics/dynamics.h
